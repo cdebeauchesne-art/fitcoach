@@ -308,6 +308,19 @@ select option{background:var(--bg3)}
 .set-lbl.done{color:var(--accent)}
 .set-lbl.pending{color:var(--text3)}
 .set-done-val{font-size:12px;color:var(--text2)}
+.set-row.live{gap:7px;padding-left:12px;padding-right:12px}
+.set-row.live .set-lbl{min-width:26px;font-size:13px}
+.set-w{display:flex;align-items:center;gap:3px;flex:0 0 auto}
+.set-w input{width:58px;text-align:center;padding:9px 2px;font-size:15px;font-weight:700;
+  background:var(--bg4);border:1px solid var(--border2);border-radius:9px;color:var(--text);font-family:inherit}
+.set-w span{font-size:11px;color:var(--text3)}
+.set-row.live .stepper button{width:34px;height:36px;font-size:19px}
+.set-row.live .stepper .rv{min-width:34px;font-size:15px}
+.set-row.live .set-validate{padding:10px 14px;font-size:16px}
+.set-del{flex:0 0 auto;margin-left:auto;width:32px;height:32px;border-radius:8px;
+  border:1px solid var(--border);background:transparent;color:var(--text3);
+  font-size:19px;line-height:1;cursor:pointer;font-family:inherit}
+.set-del:active{background:var(--bg3);color:var(--red)}
 .stepper{display:flex;align-items:center;background:var(--bg4);border:1px solid var(--border2);border-radius:9px;overflow:hidden}
 .stepper button{width:38px;height:38px;border:none;background:none;color:var(--text);font-size:20px;font-weight:600;cursor:pointer;line-height:1}
 .stepper button:active{background:var(--bg3)}
@@ -1209,6 +1222,25 @@ const EXO = {
      muscles:['Grand droit','Obliques'],
      tip:'Dos plaqué au dossier, mains sur les poignées. Enroulez le buste vers le bassin en expirant — c\'est le ventre qui tire, pas les bras. Redescendez en 2 secondes sans relâcher la charge.',
      svg:'crunch'},
+  // --- Travail du muscle sous un autre angle (ajoutes en v63) ---
+  dips:{id:'dips', name:'Dips assistées', sets:3, reps:10, restSec:90, initCharge:40, prog:0, muscles:['Pectoral bas','Triceps'],
+     tip:'Le chiffre est l\'ASSISTANCE, pas la charge : plus il est bas, plus c\'est dur. Buste légèrement penché en avant pour viser le pectoral, descente jusqu\'à ce que les bras forment un angle droit, pas plus bas.',
+     svg:'bench'},
+  rowuni:{id:'rowuni', name:'Rowing haltère un bras', sets:3, reps:10, restSec:90, initCharge:22, prog:2, muscles:['Dorsaux','Rhomboïdes','Anti-rotation'],
+     tip:'Un genou et une main sur le banc, dos plat. Tirez le coude le long du corps vers la hanche. Le travail invisible : empêcher le bassin de pivoter — c\'est aussi un exercice d\'abdos.',
+     svg:'rowing'},
+  pectoral:{id:'pectoral', name:'Pectoral (machine)', sets:3, reps:12, restSec:60, initCharge:35, prog:5, muscles:['Pectoraux','Fermeture'],
+     tip:'Coudes légèrement fléchis et verrouillés dans cet angle : c\'est un mouvement d\'épaule, pas de coude. Arrêtez le retour quand les coudes arrivent à la ligne des épaules, pas au-delà.',
+     svg:'bench'},
+  lowrow:{id:'lowrow', name:'Low Row (machine)', sets:3, reps:10, restSec:90, initCharge:40, prog:5, muscles:['Dorsaux','Rhomboïdes'],
+     tip:'Poitrine contre le coussin, poignées au bas du sternum. Coudes qui longent le corps vers l\'arrière, omoplates serrées en fin de course, sans hausser les épaules.',
+     svg:'rowing'},
+  flyinc:{id:'flyinc', name:'Écarté incliné haltères', sets:3, reps:12, restSec:60, initCharge:10, prog:2, muscles:['Pectoral haut','Fermeture'],
+     tip:'Banc à 30°, coudes légèrement fléchis et fixes. Ouvrez jusqu\'à la ligne des épaules puis refermez en arc au-dessus de la poitrine, sans entrechoquer les haltères.',
+     svg:'incline'},
+  pullover:{id:'pullover', name:'Pull-over haltère', sets:3, reps:12, restSec:90, initCharge:14, prog:2, muscles:['Dorsaux','Grand dentelé','Abdominaux'],
+     tip:'Allongé, haltère tenu à deux mains bras tendus au-dessus de la poitrine. Descendez derrière la tête sans creuser le dos : ce sont les abdos qui empêchent les côtes de s\'ouvrir.',
+     svg:'pulldown'},
   sideplank:{id:'sideplank', name:'Gainage latéral', sets:6, reps:0, restSec:30, initCharge:0, prog:0,
      isTime:true, timeReps:30, muscles:['Obliques','Carré des lombes','Moyen fessier'],
      tip:'6 maintiens de 30 secondes en alternant : 3 à droite, 3 à gauche. Sur le coude, corps aligné de la tête aux pieds, bassin haut et hanches empilées. Si le bas du dos tire, plie les genoux — la position reste efficace.',
@@ -1223,15 +1255,15 @@ const EXO = {
 // ce qui protège la masse musculaire pendant la sèche.
 const SEANCE_1 = {
   id:'S1', label:'Séance 1', sub:'Full-body — Force', icon:'🔴', tag:'tag-a', si:'si-a',
-  exercises:[ EXO.squat, EXO.bench, EXO.pulldown, EXO.fentes, EXO.lateral, EXO.planche, EXO.sideplank, EXO.totalabdo ]
+  exercises:[ EXO.squat, EXO.bench, EXO.dips, EXO.pulldown, EXO.rowuni, EXO.fentes, EXO.lateral, EXO.planche, EXO.totalabdo ]
 };
 const SEANCE_2 = {
   id:'S2', label:'Séance 2', sub:'Full-body — Charnière', icon:'🟢', tag:'tag-b', si:'si-b',
-  exercises:[ EXO.rdl, EXO.incline, EXO.rowing, EXO.presse, EXO.curl, EXO.planche, EXO.sideplank, EXO.totalabdo ]
+  exercises:[ EXO.rdl, EXO.incline, EXO.pectoral, EXO.rowing, EXO.lowrow, EXO.presse, EXO.curl, EXO.sideplank, EXO.totalabdo ]
 };
 const SEANCE_3 = {
   id:'S3', label:'Séance 3', sub:'Full-body — Volume', icon:'🟣', tag:'tag-a', si:'si-a',
-  exercises:[ EXO.presse, EXO.bench, EXO.pulldown, EXO.fentes, EXO.facepull, EXO.triceps, EXO.planche, EXO.sideplank, EXO.totalabdo ]
+  exercises:[ EXO.presse, EXO.bench, EXO.flyinc, EXO.pulldown, EXO.pullover, EXO.fentes, EXO.facepull, EXO.triceps, EXO.planche, EXO.sideplank ]
 };
 
 const SEANCE_CARDIO = {
@@ -2441,7 +2473,7 @@ function renderData(){
   const qd=document.getElementById('qk-date'); if(qd&&!qd.value) qd.value=today();
 }
 window.addEventListener('online',function(){ if(typeof syncNow==='function') syncNow(false); });
-const APP_BUILD='v62 · 20/11/2026';
+const APP_BUILD='v63 · 03/12/2026';
 // Version visible dès la page d'accueil : c'est le seul moyen de savoir en 2 secondes
 // si la mise en ligne a bien pris ou si l'iPhone sert encore l'ancienne version en cache.
 // Jours où une séance de muscu a eu lieu : journal de l'app + activités Garmin.
@@ -3082,7 +3114,7 @@ function renderSession(){
     for(let s=0;s<nSets;s++){
       if(s<doneCount){
         const wS=(ts.w&&ts.w[s]!=null)?ts.w[s]:null;
-        seriesHTML+=`<div class="set-row"><div class="set-lbl done">✓ Série ${s+1}</div><div class="set-done-val">${ts.done[s]}${unit}${(!ex.isTime&&wS)?' × <b style="color:var(--accent)">'+wS+' kg</b>':''}</div></div>`;
+        seriesHTML+=`<div class="set-row"><div class="set-lbl done">✓ Série ${s+1}</div><div class="set-done-val">${ts.done[s]}${unit}${(!ex.isTime&&wS)?' × <b style="color:var(--accent)">'+wS+' kg</b>':''}</div><button class="set-del" onclick="removeSet('${tk}',${i},${s})" aria-label="Supprimer la série ${s+1}">−</button></div>`;
       } else if(s===doneCount && ts.resting){
         seriesHTML+=`<div class="rest-row"><div class="set-lbl" style="color:var(--amber)">⏱ Repos</div><div class="cd" id="cd-${tk}">${ts.restLeft}s</div><button class="set-validate rest" onclick="skipRest('${tk}',${i})">Passer ⏭</button></div>`;
       } else if(s===doneCount){
@@ -3090,12 +3122,16 @@ function renderSession(){
           seriesHTML+=`<div class="set-row"><div class="set-lbl">Série ${s+1}</div><div class="set-done-val">maintien ${ex.timeReps}s</div><button class="set-start" id="st-${tk}" onclick="startWork('${tk}',${i})"><span id="cd-${tk}">▶ ${ex.timeReps}s</span></button></div>`;
         } else {
           const pend=ts.pending ?? ex.reps;
-          seriesHTML+=`<div class="set-row"><div class="set-lbl">Série ${s+1}</div>
+          // Poids de CETTE serie, modifiable directement sur la ligne.
+          const wIn=(ex.initCharge>0)
+            ? `<div class="set-w"><input type="number" id="sw-${tk}" value="${chVal}" step="2.5" min="0" inputmode="decimal"><span>kg</span></div>`
+            : '';
+          seriesHTML+=`<div class="set-row live"><div class="set-lbl">S${s+1}</div>${wIn}
             <div class="stepper"><button onclick="stepReps('${tk}',${i},-1)">−</button><span class="rv" id="rv-${tk}">${pend}</span><button onclick="stepReps('${tk}',${i},1)">+</button></div>
-            <button class="set-validate" onclick="validateSet('${tk}',${i})">Valider ✓</button></div>`;
+            <button class="set-validate" onclick="validateSet('${tk}',${i})">✓</button></div>`;
         }
       } else {
-        seriesHTML+=`<div class="set-row"><div class="set-lbl pending">Série ${s+1}</div><div class="set-done-val" style="color:var(--text3)">${ex.isTime?ex.timeReps+'s':ex.reps+' reps'}</div></div>`;
+        seriesHTML+=`<div class="set-row"><div class="set-lbl pending">Série ${s+1}</div><div class="set-done-val" style="color:var(--text3)">${ex.isTime?ex.timeReps+'s':ex.reps+' reps'}</div><button class="set-del" onclick="removeSet('${tk}',${i},${s})" aria-label="Supprimer la série ${s+1}">−</button></div>`;
       }
     }
     seriesHTML+='</div>';
@@ -3137,7 +3173,7 @@ function renderSession(){
               <div class="chg-d">${chSet==null?goal.why:(chSet===goal.next?'conforme à l\u2019objectif ✓':'objectif '+goal.next+' kg — tu as choisi '+chSet)}</div>
             </div>
           </div>
-          <div style="font-size:11px;color:var(--text2);margin-bottom:6px">Charge de la prochaine série :</div>
+          <div style="font-size:11px;color:var(--text2);margin-bottom:6px">Charge par défaut des séries (modifiable série par série ci-dessous) :</div>
           <div class="charge-inputs">
             <input type="number" id="ci-${i}" value="${chVal}" step="2.5" min="0">
             <button class="charge-save-btn" onclick="saveCharge(${i})">Enregistrer</button>
@@ -3273,6 +3309,12 @@ const ALTS = {
   crunch:['Crunch câble','Crunch machine','Relevé de jambes'],
   abcrunch:['Abdominal Crunch','Crunch machine','Crunch câble'],
   sideplank:['Gainage latéral','Planche latérale genoux fléchis','Pallof press à la poulie'],
+  dips:['Dips assistées','Dips à la barre','Chest press prise serrée'],
+  rowuni:['Rowing haltère un bras','Rowing machine unilatéral','Tirage bas un bras'],
+  pectoral:['Pectoral (machine)','Pec deck','Écarté couché haltères'],
+  lowrow:['Low Row (machine)','Rowing assis machine','Tirage horizontal'],
+  flyinc:['Écarté incliné haltères','Écarté couché haltères','Pectoral incliné machine'],
+  pullover:['Pull-over haltère','Pull-over à la machine','Pull-over barre EZ'],
   totalabdo:['Total Abdominal','Relevé de jambes','Crunch au sol'],
 };
 function exAlts(ex){ return ALTS[ex.id]||[ex.name]; }
@@ -3333,6 +3375,24 @@ function goalCharge(ex,charge){
   if(palierActif()) return {prev:prev, prevDate:last.date, next:prev, why:'augmentation des charges sur OFF — on garde la charge'};
   if(!ex.isTime && ex.prog>0 && full) return {prev:prev, prevDate:last.date, next:prev+ex.prog, why:'toutes les séries validées → +'+ex.prog+' kg'};
   return {prev:prev, prevDate:last.date, next:prev, why:'on reste dessus jusqu\'à valider toutes les séries'};
+}
+// Supprime une serie : une serie deja validee est retiree avec ses reps et son
+// poids, une serie prevue non faite reduit simplement le nombre de series.
+function removeSet(tk,i,sIdx){
+  const ex=curEx(i); if(!ex)return;
+  const ts=getTS(tk);
+  if(sIdx<ts.done.length){
+    ts.done.splice(sIdx,1);
+    if(Array.isArray(ts.w)) ts.w.splice(sIdx,1);
+  } else {
+    if(exSets(ex,ts)<=1){ toast('Il faut garder au moins une série'); return; }
+    ts.extra=(ts.extra||0)-1;
+  }
+  if(ts.done.length<exSets(ex,ts)) delete ST.doneExos[curExoKey(i)];
+  if(restIntervals[tk]){ clearInterval(restIntervals[tk]); restIntervals[tk]=null; }
+  ts.resting=false; ts.restLeft=0;
+  save(); if(typeof flushSync==='function') flushSync();
+  renderSession(); openExo(i); toast('Série supprimée');
 }
 function addSet(tk,i){
   const ts=getTS(tk); ts.extra=(ts.extra||0)+1;
@@ -3407,7 +3467,15 @@ function validateSet(tk,i){
   // changer la charge entre deux series donne donc bien deux poids differents.
   ts.w=Array.isArray(ts.w)?ts.w:[];
   while(ts.w.length<ts.done.length) ts.w.push(null);
-  ts.w.push(ex.isTime?null:((ST.charges[exChargeKey(ex)]||{}).charge ?? ex.initCharge));
+  let wSet=null;
+  if(!ex.isTime && ex.initCharge>0){
+    const el=document.getElementById('sw-'+tk);
+    const v=el?parseFloat(el.value):NaN;
+    wSet=isNaN(v)?((ST.charges[exChargeKey(ex)]||{}).charge ?? ex.initCharge):v;
+    // La charge saisie devient la valeur proposee pour les series suivantes.
+    ST.charges[exChargeKey(ex)]={charge:wSet, date:ST.pickedDate||today()};
+  }
+  ts.w.push(wSet);
   ts.done.push(reps); ts.pending=null;
   beep(880,120); setTimeout(()=>beep(1100,160),140);
   if(ts.done.length>=exSets(ex,ts)){ ST.doneExos[curExoKey(i)]=true; save(); toast('Exercice terminé ✓'); autoLogIfComplete(); renderSession(); openExo(i); }
